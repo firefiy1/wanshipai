@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>万世牌</title>
+<link rel="stylesheet" href="./styles.css" />
+<link rel="stylesheet" href="./launcher.css" />
+</head>
+<body>
+<pre id="fatal-error" style="display:none;position:fixed;inset:0;z-index:9999;background:#1a0000;color:#ff8080;font-size:12px;padding:16px;overflow:auto;white-space:pre-wrap"></pre>
+
+
+  <!-- ============ 开始界面 ============ -->
+  <div id="screen-shell">
+    <section class="screen active" id="screen-menu">
+      <main class="launch-page">
+        <section class="launch-copy" aria-label="主菜单">
+          <header class="launch-heading"><p>自定义画风、玩法与结局</p><h1>万世牌</h1></header>
+        <nav class="launch-actions" aria-label="游戏入口">
+          <button id="btn-depart"><strong>开始游戏</strong><small>码头 · 一夜</small></button>
+          <button data-screen="library"><strong>关卡库</strong><small>浏览关卡与存档</small></button>
+          <button data-screen="store"><strong>资源商店</strong><small>浏览与上架资源</small></button>
+          <button data-screen="make"><strong>制作与修改</strong><small>新建或继续制作关卡</small></button>
+        </nav>
+          <footer class="launch-utilities"><button data-screen="settings">设置</button><button id="btn-quit">退出游戏</button></footer>
+        </section>
+        <section class="launch-gallery" aria-label="创作图鉴">
+          <div class="cover-deck">
+            <div class="table-companions" aria-hidden="true">
+              <img data-table-type="character" alt="" draggable="false">
+              <img data-table-type="equipment" alt="" draggable="false">
+              <img data-table-type="event" alt="" draggable="false">
+              <img data-table-type="item" alt="" draggable="false">
+            </div>
+            <button type="button" class="table-cover cover-harbor" aria-label="查看《围城粮道》" aria-pressed="false" data-title="围城粮道" data-world="城门即将封闭，守军和码头的居民都在等最后一船粮。" data-play="在封港前派出船员、投入粮食。运到的物资决定城里还能坚持多久。"><img src="./showcase/harbor.webp" alt="小帆船驶向围城港湾唯一开放的水门" draggable="false"></button>
+            <button type="button" class="table-cover cover-station" aria-label="查看《末班车失物处》" aria-pressed="false" data-title="末班车失物处" data-world="末班车开走后，站台只剩下认领失物的旅客。" data-play="派站员调查，用车票和失物核对证词；交给不同的人会开启不同的后续。"><img src="./showcase/station.webp" alt="空旷车站里，旅人走向亮灯的失物窗口" draggable="false"></button>
+            <button type="button" class="table-cover cover-city" aria-label="查看《熄灯之后》" aria-pressed="false" data-title="熄灯之后" data-world="旧城区停电了，远处的主塔仍亮着。维修队收到几处同时传来的求援。" data-play="在有限回合内分派维修队和电池。优先恢复的街区会改变后续事件。"><img src="./showcase/city.webp" alt="两名维修员望向停电城区远处的电塔" draggable="false"></button>
+            <button type="button" class="table-cover cover-seal" aria-label="查看《三印之门》" aria-pressed="true" data-title="三印之门" data-world="一座沉睡的城只留下三枚不同形状的封印。" data-play="让旅人逐关收集印记，在门前交齐三枚，开启最终分支。"><img src="./showcase/seal.webp" alt="红袍旅人站在三枚封印构成的巨门前" draggable="false"></button>
+            <button type="button" class="table-cover cover-grove" aria-label="查看《林海残卷》" aria-pressed="false" data-title="林海残卷" data-world="古树吞没了档案馆，石盘上仍留着一块缺口。" data-play="派学者带回残片，结合队伍的解读能力，拼出遗迹的来历。"><img src="./showcase/grove.webp" alt="林间的考察队沿光带前行，抵达石盘遗迹" draggable="false"></button>
+            <button type="button" class="table-cover cover-water" aria-label="查看《沙海水线》" aria-pressed="false" data-title="沙海水线" data-world="旱季的水塔见底，小镇与水源之间只剩一条铁路。" data-play="派车组随车运水，在水塔耗尽前分配运力和水桶，决定哪座聚落先得到补给。"><img src="./showcase/water.webp" alt="运水列车沿沙海栈桥驶向镇上的水塔" draggable="false"></button>
+          </div>
+        </section>
+        <dialog id="showcase-info" aria-labelledby="showcase-name"><button class="showcase-close" aria-label="关闭">×</button><img alt=""><section><h2 id="showcase-name"></h2><h3>世界背景</h3><p data-world></p><h3>玩法</h3><p data-play></p></section></dialog>
+      </main>
+    </section>
+
+<section class="screen" id="screen-library">
+      <div class="screen-head">
+        <button class="back-btn" data-screen="menu">← 主菜单</button>
+        <h2>关卡库</h2>
+      </div>
+      <div class="level-list" id="library-list"></div>
+    </section>
+
+
+    <section class="screen" id="screen-make">
+      <div class="screen-head">
+        <button class="back-btn" data-screen="menu">← 返回</button>
+        <h2>制作与修改</h2>
+      </div>
+      <div class="make-actions">
+        <button class="menu-btn primary" id="btn-new-level">＋ 新建关卡</button>
+      </div>
+      <div class="sec-label" style="margin:18px 0 10px">继续制作</div>
+      <div class="level-list" id="make-list"></div>
+      <div class="sec-label" style="margin:22px 0 10px">我的素材</div>
+      <div class="asset-grid" id="make-assets"></div>
+    </section>
+
+    <section class="screen" id="screen-store">
+      <div class="screen-head">
+        <button class="back-btn" data-screen="menu">← 返回</button>
+        <h2>资源商店</h2>
+        <button id="btn-refresh-store" class="import-btn">刷新商店</button>
+        <label class="import-btn">
+          从文件导入
+          <input type="file" id="store-import" accept=".json" hidden />
+        </label>
+      </div>
+      <div class="store-tabs">
+        <button class="store-tab active" data-store="levels">关卡</button>
+        <button class="store-tab" data-store="cards">卡牌</button><button class="store-tab" data-store="mine">我的</button>
+        <div id="store-filters"></div>
+      </div>
+      <div class="level-list" id="store-list"></div>
+    </section>
+
+    <section class="screen" id="screen-settings">
+      <div class="screen-head">
+        <button class="back-btn" data-screen="menu">← 返回</button>
+        <h2>设 置</h2>
+      </div>
+      <div class="settings-box"><label class="set-row">界面主题<select id="preferences-theme"></select></label><label class="set-row">鼠标指针<select data-cursor-choice></select></label>
+        <label class="set-row">音效音量<input type="range" min="0" max="100" data-sound-volume><output></output></label>
+        <label class="set-row">音乐音量<input type="range" min="0" max="100" data-music-volume><output></output></label>
+        <div class="set-row">
+          <span>存档</span>
+          <button id="btn-clear-saves" class="danger">清空所有存档</button>
+        </div>
+        <div class="set-row">
+          <span>界面</span>
+          <span class="set-note">F11 全屏 / Esc 退出全屏（桌面版）</span>
+        </div>
+        <div class="set-row">
+          <span>版本</span>
+          <span class="set-note">Windows 单机版 · 进度保存在本机</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+<div class="game-root hidden" id="game-root">
+<header class="hud" id="hud">
+  <div class="hud-brand">
+    <span class="hud-title">万世牌</span>
+    <span class="hud-sub" id="hud-level">未加载</span>
+  </div>
+  <aside id="world-stats" aria-label="全局属性"><strong id="hud-turn"></strong><div id="hud-values"></div></aside>
+  <div class="hud-ap" id="hud-ap"></div>
+  <div class="hud-spacer"></div>
+  <span class="save-hint" id="save-hint">未保存</span>
+  <button class="hud-exit-test hidden" id="btn-exit-test">← 退出测试</button>
+  <button class="hud-settings" id="btn-settings" title="设置">⚙ 设置</button>
+
+</header>
+
+<div class="shell">
+  <!-- ================= 播放器 ================= -->
+  <section id="tab-play">
+    <div class="play-stage">
+      <!-- 地图层 -->
+      <div class="map-layer" id="map"></div>
+
+      
+      
+      <!-- 全局属性：左上，横向随属性数量变长 -->
+      
+
+      <!-- 主角卡：左下 -->
+
+      <aside id="play-card-sidebar" class="play-card-sidebar" aria-label="所选卡牌" hidden>
+        <div class="play-card-head"><button id="btn-close-play-card" aria-label="收起卡牌栏" title="收起卡牌栏">‹</button></div>
+        <div id="play-card-content"></div>
+        <div class="workspace-divider" data-resize="play-card" role="separator" tabindex="0" aria-label="调整卡牌栏宽度" aria-orientation="vertical"></div>
+      </aside>
+
+      <!-- 事件弹窗：屏幕中央 -->
+      <div class="event-modal" id="event-modal"></div>
+
+      <!-- 右上角设置 -->
+            <div class="level-menu" id="level-menu">
+        <div class="map-objective" id="map-objective" aria-live="polite"></div><button id="btn-save-game">保存新存档</button><button id="btn-load-game">读取存档</button>
+        <button id="btn-play-preferences">游戏设置</button><button id="btn-back-home">返回主菜单</button>
+      </div>
+    </div>
+
+    <!-- 底部：卡槽篮筐 + 手牌 -->
+    <div class="play-bottom"><div class="player-dock" id="player-card"></div><div class="hand-bar" id="handbar">
+      <div class="baskets" id="baskets"></div>
+      <div class="hand" id="hand"></div>
+      
+    </div><button id="btn-end-turn" class="end-turn-btn" aria-label="结束回合"><span aria-hidden="true">◴</span><small>结束回合</small></button></div>
+  </section>
+
+  <!-- ================= 编辑器 ================= -->
+  <section id="tab-edit" class="hidden">
+    <div class="toolbar">
+      <div class="studio-project">
+        <strong id="studio-project-name"></strong>
+        <span id="studio-save" role="status"></span>
+      </div>
+      <div class="edit-mode-switch" id="edit-mode-switch">
+        <button class="ems primary" data-ems="test">试跑</button>
+      </div>
+
+      <!-- 工作台专属动作（随左侧制作台切换） -->
+        <nav class="studio-nav" id="studio-nav" aria-label="制作台">
+        <button class="studio-tab active" data-studio="event">
+          <span class="st-ico">▦</span><span class="st-name">事件制作台</span>
+        </button>
+        <button class="studio-tab" data-studio="map">
+          <span class="st-ico">▧</span><span class="st-name">地图制作台</span>
+        </button>
+        <button class="studio-tab" data-studio="card">
+          <span class="st-ico">▤</span><span class="st-name">卡牌制作台</span>
+        </button>
+        <button class="studio-tab" data-studio="ui">
+          <span class="st-ico">▥</span><span class="st-name">UI 制作台</span>
+        </button>
+        <div class="rail-spacer"></div>
+        </nav>
+      <span class="spacer"></span>
+      <div class="history-tools"><button id="studio-undo" title="撤销（Ctrl+Z）" aria-label="撤销">↶</button><button id="studio-redo" title="重做（Ctrl+Shift+Z）" aria-label="重做">↷</button></div>
+      <details id="studio-menu"><summary>工作台选项</summary><div>
+      <div id="lv-settings"></div><button id="btn-maximize-studio">最大化制作区</button>
+      <button id="btn-export">导出关卡</button>
+      <button id="btn-import">导入关卡</button>
+      <button id="btn-reset-studio-layout">重置布局</button>
+      </div></details>
+      <input type="file" id="file-import" accept=".json" hidden />
+      <button id="btn-compile">检查关卡</button>
+      <button id="btn-exit-edit" class="back-btn">退出编辑</button>
+    </div>
+
+    <div class="studio-shell" id="studio-shell" data-studio="event">
+      <!-- 中：制作台内容 -->
+      <aside id="asset-inspector" aria-label="卡牌属性" hidden><header>卡牌属性<button id="close-asset" aria-label="收起卡牌属性">×</button></header><section></section></aside><div data-resize="asset" class="workspace-divider" role="separator" aria-label="调整左侧卡牌栏宽度" aria-orientation="vertical" tabindex="0"></div><main class="studio-main">
+        <div class="studio-pane" id="studio-event">
+          <div class="pane-head">
+            <span class="pane-title">事件制作台</span>
+            <span class="pane-hint">拖端口连线 · 中键平移 · Shift 框选 · 滚轮缩放</span>
+            <button id="btn-focus-graph" class="mini">定位所选</button>
+            <button id="btn-fit-graph" class="mini">显示全部</button>
+          </div>
+          <div class="graph" id="graph"></div>
+          <div id="graph-feedback" role="status" class="pane-hint"></div>
+        </div>
+
+        <div class="studio-pane hidden" id="studio-map">
+          <div class="pane-head">
+            <span class="pane-title">地图制作台</span>
+            <span class="pane-hint">拖动入口或事件卡槽改坐标 · 拖动空白平移 · 滚轮缩放</span>
+          </div>
+          <div id="map-studio" class="paint-canvas"></div>
+        </div>
+
+        <div class="studio-pane hidden" id="studio-card">
+          <div class="pane-head">
+            <span class="pane-title">卡牌制作台</span>
+            <span class="pane-hint">从下方选择卡牌，在右侧编辑属性或立绘</span>
+          </div>
+          <div id="card-studio" class="paint-canvas"></div>
+        </div>
+
+        <div class="studio-pane hidden" id="studio-ui">
+          <div class="pane-head">
+            <span class="pane-title">UI 制作台</span>
+            <span class="pane-hint">选择部件并调整在游戏中的显示</span>
+          </div>
+          <div id="ui-studio" class="paint-canvas"></div>
+        </div>
+
+      </main>
+
+      <!-- 右：属性表单 -->
+      <div class="workspace-divider" data-resize="right" role="separator" tabindex="0" aria-orientation="vertical" aria-label="调整右侧设置栏宽度"></div>
+      <aside class="studio-inspector" id="studio-inspector">
+        <div class="workspace-panel-head"><span id="studio-inspector-title">节点属性</span><button id="btn-toggle-studio-right" class="mini" aria-label="收起右侧设置栏" aria-expanded="true">»</button></div>
+<section id="studio-actions">      <div class="tool-group" id="tool-event">
+        <button id="btn-add-start">事件开始</button><button id="btn-add-finish">事件结束</button>
+
+        <button id="btn-unlink" disabled>断开连线</button><button id="btn-del-event">移除节点</button>
+      </div>
+      <div class="tool-group hidden" id="tool-map">
+        <button id="btn-add-slot-2">＋ 事件卡槽</button><button id="btn-del-slot">删除此卡槽</button>
+      </div>
+      <div class="tool-group hidden" id="tool-card">
+        <button id="btn-add-card">＋ 卡牌</button><button id="btn-remove-card" class="danger">移除卡牌</button>
+      </div>
+      <div class="tool-group hidden" id="tool-ui"><label>编辑部件<select id="ui-part"></select></label></div>
+
+</section>
+        <div class="workspace-divider workspace-divider-row" data-resize="left-stack" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="调整导航和编辑区高度"></div>
+        <section class="studio-left-tools" id="studio-left-tools">
+          <div id="map-hierarchy" hidden></div>
+          
+          <div id="studio-card-editor" hidden>
+            <div class="studio-card-tabs" aria-label="卡牌制作步骤">
+              <button data-card-step="props">属性</button><button data-card-step="art">立绘</button>
+            </div>
+            <div id="card-form"></div>
+            <div id="card-tools" hidden></div>
+            <div id="studio-card-actions"></div>
+          </div>
+        </section>
+<div id="map-tools" hidden></div><div id="ui-tools" hidden></div><section id="wire-settings" hidden></section><div id="eform"><span class="pane-hint">选择蓝图节点</span></div>
+      </aside>
+    </div>
+
+    <div class="diag-bar" id="diag" role="status" hidden></div>
+    <!-- 底部：分类卡片架 -->
+    <div class="split-dock" id="split-dock" data-resize="dock" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="调整对象架高度" title="拖拽调整高度"></div>
+    <div class="studio-dock" id="studio-dock">
+      <div class="dock-head">
+        <select id="dock-source" aria-label="资源仓库"></select><div class="dock-tabs" id="dock-tabs">
+          <button class="dock-tab" data-dock="character">角色卡</button><button class="dock-tab" data-dock="equipment">装备卡</button><button class="dock-tab" data-dock="item">道具卡</button><button class="dock-tab active" data-dock="event">事件卡</button>
+          <button class="dock-tab" data-dock="settlement">结算卡</button><button class="dock-tab" data-dock="location">地点卡</button><button class="dock-tab" data-dock="ui">UI卡</button>
+        </div>
+        <div class="dock-filters"><select id="dock-tag" aria-label="按标签筛选"></select><button type="button" id="dock-import" aria-label="导入卡牌到当前关卡仓库" title="导入卡牌到当前关卡仓库">＋</button><input type="search" id="dock-search" aria-label="搜索当前分类" placeholder="搜索当前分类" /></div>
+        <button id="btn-toggle-dock" aria-expanded="true" aria-controls="dock-cards" class="mini">收起</button>
+      </div>
+      <div class="dock-cards" id="dock-cards"></div>
+    </div>
+  </section>
+</div>
+
+<script src="./bundle.js?v=13"></script>
+</div>
+<div id="overlay"></div>
+</body>
+</html>
