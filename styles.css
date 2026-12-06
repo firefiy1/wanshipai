@@ -4061,3 +4061,18 @@ body:has(#overlay .settlement-sheet)>.floating-card {visibility:hidden;}
 .opening-route {color:var(--c-text-2);font-size:.9em;}
 .opening-assets:not(:empty) {margin:14px 0;}
 .opening-sheet .es-foot {justify-content:space-between;margin-top:20px;}
+
+
+/* 展示图 LQIP：先用极小占位图铺底，原图加载完再淡入 */
+.table-cover img[data-lqip] {
+  opacity: 0;
+  transition: opacity .32s ease;
+}
+.table-cover img[data-lqip].lqip-ready {
+  opacity: 1;
+}
+.table-cover {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
